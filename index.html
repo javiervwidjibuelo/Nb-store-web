@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>NB Store | Tienda Online</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2}
+header{
+background:#111;color:#fff;padding:15px 25px;
+display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0
+}
+.logo{font-size:26px;font-weight:bold;color:#ff9800}
+.search input{padding:10px;width:250px;border-radius:6px;border:none}
+.cart{cursor:pointer}
+
+.container{padding:30px}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px
+}
+.product{
+background:#fff;border-radius:10px;padding:15px;
+text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.1)
+}
+.product img{
+width:100%;height:200px;object-fit:cover;border-radius:10px
+}
+.product h3{margin:10px 0}
+.product span{color:#ff9800;font-weight:bold}
+.product button{
+margin-top:10px;width:100%;padding:10px;
+background:#ff9800;border:none;color:#fff;
+font-weight:bold;border-radius:5px;cursor:pointer
+}
+
+#cartModal{
+position:fixed;right:0;top:0;width:360px;height:100%;
+background:#fff;box-shadow:-5px 0 15px rgba(0,0,0,.3);
+padding:20px;display:none;overflow-y:auto
+}
+.cart-item{
+display:flex;justify-content:space-between;margin-bottom:10px
+}
+.total{font-weight:bold;font-size:18px;margin-top:15px}
+
+.whatsapp{
+position:fixed;bottom:20px;right:20px;
+background:#25D366;color:#fff;padding:15px;
+border-radius:50%;font-size:22px;text-decoration:none
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NB Store</div>
+<div class="search">
+<input type="text" id="search" placeholder="Buscar productos...">
+</div>
+<div class="cart" onclick="toggleCart()">🛒 (<span id="count">0</span>)</div>
+</header>
+
+<div class="container">
+<div class="products">
+
+<!-- ROPA -->
+<div class="product">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+<h3>Camiseta Premium</h3>
+<span>15 000 FCFA</span>
+<button onclick="add('Camiseta Premium',15000)">Agregar</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+<h3>Sudadera Urbana</h3>
+<span>25 000 FCFA</span>
+<button onclick="add('Sudadera Urbana',25000)">Agregar</button>
+</div>
+
+<!-- PANTALONES -->
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542272604-787c3835535d">
+<h3>Jeans Moderno</h3>
+<span>22 000 FCFA</span>
+<button onclick="add('Jeans Moderno',22000)">Agregar</button>
+</div>
+
+<!-- ZAPATOS -->
+<div class="product">
+<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77">
+<h3>Zapatillas Deportivas</h3>
+<span>38 000 FCFA</span>
+<button onclick="add('Zapatillas Deportivas',38000)">Agregar</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1549298916-b41d501d3772">
+<h3>Zapatos Elegantes</h3>
+<span>45 000 FCFA</span>
+<button onclick="add('Zapatos Elegantes',45000)">Agregar</button>
+</div>
+
+<!-- RELOJES -->
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<h3>Reloj Clásico</h3>
+<span>40 000 FCFA</span>
+<button onclick="add('Reloj Clásico',40000)">Agregar</button>
+</div>
+
+<!-- ACCESORIOS -->
+<div class="product">
+<img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0">
+<h3>Cadena Dorada</h3>
+<span>18 000 FCFA</span>
+<button onclick="add('Cadena Dorada',18000)">Agregar</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083">
+<h3>Gafas de Sol</h3>
+<span>12 000 FCFA</span>
+<button onclick="add('Gafas de Sol',12000)">Agregar</button>
+</div>
+
+</div>
+</div>
+
+<!-- CARRITO -->
+<div id="cartModal">
+<h2>Carrito</h2>
+<div id="items"></div>
+<div class="total">Total: <span id="total">0</span> FCFA</div>
+
+<!-- PAGO REAL -->
+<form action="checkout.php" method="POST">
+<input type="hidden" name="amount" id="amount">
+<button style="width:100%;padding:12px;background:#1a1f71;color:#fff;border:none;border-radius:5px;margin-top:10px">
+Pagar con Visa / Alipay
+</button>
+</form>
+</div>
+
+<a class="whatsapp" href="https://wa.me/240222323231" target="_blank">💬</a>
+
+<script>
+let cart=[], total=0;
+function add(n,p){cart.push({n,p});total+=p;render()}
+function render(){
+document.getElementById("count").innerText=cart.length;
+let h="";
+cart.forEach(x=>h+=`<div class="cart-item"><span>${x.n}</span><span>${x.p} FCFA</span></div>`);
+document.getElementById("items").innerHTML=h;
+document.getElementById("total").innerText=total;
+document.getElementById("amount").value=total;
+}
+function toggleCart(){
+let c=document.getElementById("cartModal");
+c.style.display=c.style.display==="block"?"none":"block";
+}
+</script>
+
+</body>
+</html>
